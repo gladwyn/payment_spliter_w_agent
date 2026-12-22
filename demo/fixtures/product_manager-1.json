@@ -1,0 +1,22 @@
+{
+  "summary": "A one-page expense splitter for one group: add people, log shared costs, and see the payments that settle everything.",
+  "user_stories": [
+    "As a group member, I add the people in my group.",
+    "As a group member, I log a cost with who paid and who shared it.",
+    "As a group member, I see who should pay whom, and how much."
+  ],
+  "acceptance_criteria": [
+    "A cost is split equally between only the people who shared it.",
+    "When a cost does not divide evenly, no cent is lost: all balances always add up to zero.",
+    "The suggested payments bring every balance to zero.",
+    "A blank or repeated name is rejected.",
+    "A cost with a blank description, an amount of zero or less, an unknown person or nobody sharing it is rejected, and nothing is saved.",
+    "Deleting a cost removes its effect on the balances."
+  ],
+  "out_of_scope": ["Accounts and login", "More than one group", "Several currencies", "Unequal splits", "Recording repayments"],
+  "tasks": [
+    {"owner": "backend", "title": "Store people and costs, and work out balances and payments"},
+    {"owner": "frontend", "title": "Forms for people and costs, and a settle-up list"},
+    {"owner": "tests", "title": "Test every acceptance criterion through the API"}
+  ]
+}

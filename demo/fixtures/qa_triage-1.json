@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "owner": "backend",
+      "problem": "Cents go missing when a cost does not divide evenly. 10.00 split three ways leaves balances that add up to 1 cent instead of zero.",
+      "suggested_fix": "In backend/settle.py, give the amount % n leftover cents one each to the sharers with the lowest ids."
+    }
+  ]
+}

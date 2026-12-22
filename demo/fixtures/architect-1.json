@@ -1,0 +1,39 @@
+{
+  "overview": "One Python process serves the page and a small JSON API over a SQLite file. Money is always a whole number of cents, never a decimal, so sums are exact.",
+  "data_model": "people(id INTEGER PRIMARY KEY, name TEXT UNIQUE ignoring case); expenses(id INTEGER PRIMARY KEY, description TEXT, amount_cents INTEGER, paid_by -> people.id); shares(expense_id -> expenses.id, person_id -> people.id)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/group",
+      "request": "none",
+      "response": "200 {people: [{id, name, balance_cents}] by id, expenses: [{id, description, amount_cents, paid_by, shared_by: [person ids ascending]}] newest first, payments: [{from, to, amount_cents}] using person ids}",
+      "errors": "none"
+    },
+    {
+      "method": "POST",
+      "path": "/api/people",
+      "request": "{name}, trimmed, 1 to 50 characters",
+      "response": "201 {id, name}",
+      "errors": "400 for an invalid name, 409 if the name exists, ignoring case"
+    },
+    {
+      "method": "POST",
+      "path": "/api/expenses",
+      "request": "{description, amount_cents, paid_by, shared_by}; description trimmed, 1 to 100 characters; amount_cents an integer from 1 to 100000000; paid_by a person id; shared_by a non-empty list of different person ids",
+      "response": "201 {id}",
+      "errors": "400 for any invalid field or unknown person"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/expenses/{id}",
+      "request": "none",
+      "response": "200 {\"deleted\": id}",
+      "errors": "404 if it does not exist"
+    }
+  ],
+  "notes": [
+    "balance_cents = total paid minus total shares. Positive means the group owes this person.",
+    "Equal split: everyone pays amount // n cents, and the remaining amount % n cents go one each to the sharers with the lowest ids.",
+    "Payments: repeatedly let the person who owes most pay the person who is owed most, until every balance is zero."
+  ]
+}

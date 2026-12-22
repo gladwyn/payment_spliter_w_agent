@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split it</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Split it</h1>
+    <p id="message" role="alert"></p>
+
+    <section>
+      <h2>Settle up</h2>
+      <ul id="payments"></ul>
+    </section>
+
+    <section>
+      <h2>People</h2>
+      <ul id="people"></ul>
+      <form id="person-form" class="inline">
+        <label>Name <input name="name" maxlength="50" required autocomplete="off"></label>
+        <button>Add person</button>
+      </form>
+    </section>
+
+    <section id="costs" hidden>
+      <h2>Costs</h2>
+      <form id="expense-form">
+        <div class="fields">
+          <label>What for <input name="description" maxlength="100" required autocomplete="off"></label>
+          <label>Amount <input name="amount" inputmode="decimal" placeholder="0.00" required autocomplete="off"></label>
+          <label>Paid by <select name="paid_by" required></select></label>
+        </div>
+        <fieldset>
+          <legend>Shared by</legend>
+          <div id="sharers"></div>
+        </fieldset>
+        <button>Add cost</button>
+      </form>
+      <ul id="expenses"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

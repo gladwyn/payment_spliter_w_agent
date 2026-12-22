@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "summary": "The money maths is sound, but the page has a script injection hole.",
+  "issues": [
+    {
+      "owner": "frontend",
+      "problem": "app.js puts names and descriptions into the page with innerHTML, so a name containing HTML would run as code for everyone in the group.",
+      "suggested_fix": "Set the text with textContent in make()."
+    }
+  ]
+}
